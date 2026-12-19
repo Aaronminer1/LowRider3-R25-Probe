@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#183248;background:#edf3f5;font:15px system-ui}main{height:100dvh;display:grid;grid-template-columns:320px 1fr}aside{background:white;padding:30px;overflow:auto;box-shadow:0 2px 24px #19375011;z-index:1}section{position:relative;min-width:0;min-height:0}canvas{touch-action:none;display:block;cursor:grab}canvas:active{cursor:grabbing}b{font-size:12px;letter-spacing:2px;color:#147474}h1{line-height:1.1;letter-spacing:-1px;margin:14px 0 26px;font-size:32px}p{color:#506677;line-height:1.48}button{color:inherit;background:#edf3f5;border:0;border-radius:8px;font:600 14px system-ui;padding:11px;cursor:pointer;flex:1}button:hover,button.on{background:#146977;color:#fff}nav{display:flex;gap:7px;margin:12px 0}input{width:100%;accent-color:#147474}label{display:flex;align-items:center;margin:12px 0}label input{width:auto;margin-right:8px}hr{border:none;border-top:1px solid #dce6e8;margin:22px 0}footer{font-size:12px;color:#506677;line-height:1.55}a{color:#176676}#hint{position:absolute;bottom:14px;left:12px;right:12px;text-align:center;color:#486575;font-size:13px;pointer-events:none}
 @media(max-width:730px){main{grid-template-columns:1fr;grid-template-rows:52vh 48vh}section{grid-row:1}aside{padding:16px}h1{font-size:21px;margin:6px 0}hr{margin:10px 0}}
-</style><main><aside><b>LOWRIDER 3 &nbsp; / &nbsp; R25</b><h1>Bushed pin</h1>
+</style><main><aside><b>LOWRIDER 3 &nbsp; / &nbsp; R25</b><h1>Steel-pin probe</h1><p><a href="../START-HERE.html">Build guide</a> · <a href="Fit.html">Pin fit</a></p><p>Experimental model. Verify travel and spring clearance by hand.</p>
 <nav><button id=holder>Holder</button><button id=back>Clip grip</button></nav>
 <label><input type=checkbox id=stored checked>Stow plate and clip</label><p id=msg></p>
 <a href="R25-Motion.mp4">Watch the slide and Z touch</a><hr>
@@ -14,8 +14,10 @@
 <p id=state></p><label><input type=checkbox id=park>Show parked</label><label><input type=checkbox id=lock>Lock pin for contact</label><button id=spring>Slide cutaway</button>
 <hr><b>CHECK TOOL LENGTH</b><p>Distance down from the lower M5 bolt center to the bit tip, in mm</p>
 <input type=number min=66 max=130 step=.1 id=bit value=82 style="font:inherit;width:100%;padding:6px">
-<p id=lead></p><a href="Shop.md">Read the bench checklist</a><hr>
-<footer>Leave both M5 bolts tight. The M3 screw raises the green probe clockwise. The blue bracket stays fixed. Assumes a 75 mm pin and 2.03 mm lift to trigger. Confirm with actual parts.<br><br>Based on the <a href="https://www.printables.com/model/204709-lowrider-3-cnc">LR Core</a> and <a href="https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo">Makita mounts</a> by V1 Engineering. Modified assembly under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</footer>
+<label for="lift">Measured pin lift to switch closure (mm)</label>
+<input type="number" id="lift" step=".001" min="0" max="37.1" value="2.027" style="font:inherit;width:100%;padding:6px">
+<p id=lead aria-live="polite" style="white-space:pre-line"></p><a href="../START-HERE.html#bench-checks">Read the bench checklist</a><hr>
+<footer>Leave both M5 bolts tight. The M3 screw raises the green probe clockwise. The blue bracket stays fixed. Assumes a 75 mm pin. Initial 2.027 mm lift is a model estimate. The lift input affects the clearance calculation only. Confirm with actual parts.<br><br>Based on the <a href="https://www.printables.com/model/204709-lowrider-3-cnc">LR Core</a> and <a href="https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo">Makita mounts</a> by V1 Engineering. Modified assembly under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</footer>
 </aside><section id=stage><div id=hint>Drag to rotate &nbsp; / &nbsp; Scroll to zoom</div></section></main>
 <script>console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
@@ -67,9 +69,18 @@ function draw(){
  for(let i of [2,3,4,5,7,16,17])groups[i].position.y=y
  groups[3].position.x=p?8:0;groups[4].position.y+=p?32.3:0
  $('state').innerText=(y==0?'Midpoint':Math.abs(y).toFixed(3)+' mm '+(y<0?'lower':'higher'))+' · '+Math.abs(y*2)+' turns'+(y==0?'':y>0?' CW':' CCW')
- let lead=(conductive?89.6:87.573)-y-bit,clear=bit-67.35+y
- $('lead').style.color=!valid||lead<=0||clear<=0?'#ad351a':'#155863'
- $('lead').innerText=!valid?'Enter 66 to 130 mm.':lead<=0?'Bit may touch first. Lower the probe.':clear<=0?'Lower latch extends beyond the bit. Raise the mount.':(p?'If deployed, bit clearance at trigger is ':'At trigger, bit clearance is ')+lead.toFixed(2)+' mm above stock. Parked latch is '+clear.toFixed(2)+' mm above bit tip.'
+ const liftInput=$('lift')
+ liftInput.disabled=conductive
+ const lift=conductive?0:liftInput.valueAsNumber
+ const liftOK=conductive||(Number.isFinite(lift)&&lift>0&&lift<=37.1)
+ const lead=89.6-lift-y-bit,clear=bit-67.35+y
+ $('lead').style.color=!valid||!liftOK||lead<=0||clear<=0?'#ad351a':'#155863'
+ const event=conductive?'electrical contact':'switch closure'
+ const prediction=p?'If deployed, ':''
+ const contact=lead<=0?'Bit could touch before or at '+event+' ('+lead.toFixed(2)+' mm margin).':prediction+'Bit clearance at '+event+' is '+lead.toFixed(2)+' mm.'
+ const storage=clear<=0?'Parked latch reaches the bit tip or lower ('+clear.toFixed(2)+' mm margin).':'Parked latch is '+clear.toFixed(2)+' mm above the bit tip.'
+ const spring='Each spring is about '+length.toFixed(2)+' mm long. Check for coil bind.'
+ $('lead').innerText=!valid?'Enter a tool projection from 66 to 130 mm.':!liftOK?'Enter the pin lift in mm, greater than 0 and no more than 37.1.':contact+'\n'+storage+'\n'+spring+(conductive?'\nLocked pin • No switch travel or crash allowance.':'')
  for(let id of ['whole','adjust','probe','spring','holder','back'])$(id).classList.toggle('on',id==view)
  let cent=new THREE.Vector3(...({holder:[25,-41+y,-3],back:[16,-44+y,-3],spring:[-18,-33,-5],whole:[-32,-51,22],probe:[-9,-88+y,9],adjust:[-18,-4,-6]})[view])
  let span=({holder:96,back:49,spring:120,whole:218,probe:117,adjust:65})[view]/zoom
@@ -82,18 +93,18 @@ function resize(){renderer.setSize(stage.clientWidth,stage.clientHeight);draw()}
 
 for(let v of ['whole','probe','adjust','spring','holder','back'])$(v).onclick=()=>{view=v;a=v==='holder'?3.37:v==='back'?3.97:v==='spring'||v==='adjust'?2.89:v==='whole'?2.2:.18;e=v==='adjust'?.45:.12;zoom=1;draw()}
 for(let [id,dx] of [['down',-.125],['up',.125],['zero',0]])$(id).onclick=()=>{$('angle').value=dx?+$('angle').value+dx:0;draw()}
-for(let id of ['angle','bit','park'])$(id).oninput=draw
+for(let id of ['angle','bit','lift'])$(id).oninput=draw
 stage.onpointerdown=ev=>{drag=[ev.clientX,ev.clientY,a,e];stage.setPointerCapture(ev.pointerId)}
 stage.onpointermove=ev=>{if(drag){a=drag[2]-(ev.clientX-drag[0])*.009;e=Math.max(-1.53,Math.min(1.53,drag[3]+(ev.clientY-drag[1])*.009));draw()}}
 stage.onpointerup=stage.onpointercancel=()=>drag=null
 stage.onwheel=ev=>{ev.preventDefault();zoom=Math.max(.5,Math.min(5,zoom*Math.exp(-ev.deltaY*.001)));draw()}
 
 $('park').oninput=()=>{$('lock').checked=false;draw()}
-$('lock').oninput=()=>{$('park').checked=false;$('stored').checked=false;draw()}
-window.addEventListener('resize',resize);resize();$('stored').oninput=draw;$('probe').click()
+$('lock').oninput=()=>{if($('lock').checked){$('park').checked=false;$('stored').checked=false}draw()}
+window.addEventListener('resize',resize);resize();$('stored').oninput=()=>{if($('stored').checked)$('lock').checked=false;draw()};$('probe').click()
 </script><!-- The MIT License
 
-Copyright Â© 2010-2023 three.js authors
+Copyright © 2010-2023 three.js authors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

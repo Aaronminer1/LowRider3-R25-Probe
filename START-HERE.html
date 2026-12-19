@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LowRider 3 • R25 build guide</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:4.5rem}body{margin:0;background:#eff4f5;color:#122f3c;font:16px/1.53 system-ui,sans-serif}a{color:#00645d;text-underline-offset:3px}a:focus-visible{outline:3px solid #ef963c;outline-offset:3px}
+main,header>div,nav>div,footer{max-width:1090px;margin:auto;padding:0 24px}
+header,nav{background:#0a2330;color:#f4ffff}header>div{padding-top:42px;padding-bottom:30px}header b{font-size:.8rem;letter-spacing:.14em;color:#8dead7}h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.045em;margin:6px 0;line-height:1.1}header p{color:#e1eff3;margin-bottom:0;max-width:70ch}header strong{color:#ffcb84}
+nav{position:sticky;top:0;z-index:3;background:#133c49}nav>div{display:flex;gap:22px;overflow-x:auto}nav a{color:white;white-space:nowrap;padding:14px 0;font-weight:600;font-size:.92rem;text-decoration:none}nav a:hover{text-decoration:underline}
+section{background:white;padding:clamp(16px,3.5vw,38px);margin-top:24px;border:1px solid #d6e3e6;border-radius:12px}h2,h3{line-height:1.2;letter-spacing:-.025em}h2{font-size:1.7rem;margin:40px 0 14px}h2:first-child{margin-top:0}h3{font-size:1.16rem;margin-top:28px}p,li{max-width:82ch}li+li{margin-top:.6em}ol,ul{padding-left:1.45rem}li::marker{color:#00645d;font-weight:bold}summary{cursor:pointer}footer{padding-block:28px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.tools a{background:#fff;color:#153641;border-radius:10px;border:1px solid #c9dadd;padding:20px;text-decoration:none}.tools strong{display:block;font-size:1.13rem;color:#00645d;margin-bottom:7px}.tools a:hover{border-color:#00645d}
+.scroll{max-width:100%;overflow:auto}table{width:100%;border-spacing:0;font-size:.94rem;text-align:left}th,td{vertical-align:top;padding:10px 12px;border-bottom:1px solid #d6e3e6}th{background:#133c49;color:white}tr:nth-child(even){background:#f2f7f7}td a{font-weight:600}#shopping table{min-width:740px}#shopping td:nth-child(2){min-width:155px}
+@media(max-width:700px){.tools{grid-template-columns:1fr;gap:8px}.tools a{padding:14px}main,header>div,nav>div,footer{padding-inline:14px}table{min-width:480px}body{font-size:15px}}
+@media print{body{background:white;font-size:10pt}header,header *,th{background:white!important;color:black!important}nav,.tools{display:none}section{padding:0;border:0}.scroll{overflow:visible}tr{break-inside:avoid}#shopping table,table{min-width:0;font-size:9pt}h2,h3{break-after:avoid}}
+</style></head><body id="top">
+<header><div><b>LOWRIDER 3 &nbsp; / &nbsp; R25</b>
+<h1>Adjustable steel-pin probe</h1>
+<p><strong>Experimental • No CNC machine testing yet.</strong> This guide uses an AI-assisted design and AI-generated animation and narration. Check the actual hardware before use.</p></div></header>
+<nav aria-label="Build sections"><div><a href="#top">Overview</a><a href="#print">Print files</a><a href="#shopping">Hardware</a><a href="#assembly">Assembly</a><a href="#bench-checks">Bench checks</a><a href="guide/R25-Hardware.pdf">PDF checklist</a></div></nav>
+<main>
+<div class="tools">
+<a href="guide/Assembly.html"><strong>Assembly video ↗</strong>Follow 23 steps with English captions and optional pauses.</a>
+<a href="guide/Explore.html"><strong>3D model ↗</strong>Move the slide and check the bit and parked latch clearances.</a>
+<a href="guide/Fit.html"><strong>Fit calculator ↗</strong>Compare 7 and 8 mm collars using measured pin and sleeve sizes.</a>
+</div>
+<section><h2>Before ordering</h2>
+<p>Check the 45 mm spacing between your two M5 clamp sites. Measure the bolt lengths and check the dust shoe and carriage travel. The roller switch senses upward motion only. A locked pin has no designed overtravel.</p>
+<p><a href="#mount">Bolt sizing</a> · <a href="#slide-and-springs">Spring and washer sizes</a> · <a href="#pin-and-switch">Collar and switch positions</a> · <a href="guide/Bench-log.csv">Blank bench log</a></p>
+<p>After extracting the ZIP, keep the guide and print folders together. The tools run locally. Store, video hosting and feedback links need internet access.</p></section>
+<section id="print"><h2 id="print-one-complete-set">Print one complete set</h2>
+<p>Print one of each part. The Bambu project and geometry plate each include all six parts.</p>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="print/R25-P2S-Red.3mf">Bambu Studio project</a></td>
+<td>Single P2S plate, red PLA, 0.4 mm nozzle, 0.12 mm layers, five walls and 40% gyroid. Supports and brim disabled.</td>
+</tr>
+<tr>
+<td><a href="print/R25-Complete.3mf">Geometry-only 3MF</a></td>
+<td>Same six parts together for another slicer or profile.</td>
+</tr>
+<tr>
+<td><a href="print/STL">Individual STLs</a></td>
+<td>Reprint one part at a time. Units are millimeters.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original slice estimate was about 64.5 g and 4 h 58 min. Confirm the printer, nozzle, material, bed and first layer in your slicer. Inspect the horizontal bores, bridges and door catch. Clear any debris before fitting hardware.</p>
+<p>Individual STL files &nbsp; <a href="print/STL/Bracket.stl">Bracket</a> · <a href="print/STL/Cap.stl">Cap</a> · <a href="print/STL/Carrier.stl">Carrier</a> · <a href="print/STL/Door.stl">Door</a> · <a href="print/STL/Slide.stl">Slide</a> · <a href="print/STL/V1-Separate-Dock.stl">V1-Separate-Dock</a></p></section>
+<section id="shopping"><h2 id="r25-shopping-list">R25 shopping list</h2>
+<p><a href="#top">Back to the build</a> · <a href="guide/R25-Hardware.pdf">Printable hardware checklist</a> · <a href="guide/Shopping.csv">Spreadsheet with links</a> · <a href="#assembly">Assembly and setup</a></p>
+<p>Quantities are for <strong>one complete probe</strong>. Choose one source per row. Many listings are packs or size selectors. Check the selected variant, dimensions, material and stock in your region. The same Amazon hex nut assortment covers M2, M3 and M5. The M3 locknut is extra. No combined shipping has been confirmed.</p>
+<p><strong>Measure before ordering.</strong> Confirm the 45 mm bolt centers, bolt length and head clearance on your carriage. Choose a collar by both diameter and width. Decide whether you have the tools to cut hardened stock or need a supplier to finish it. All dimensions are in millimeters except the spring kit labels.</p>
+<h2 id="six-items-from-one-ebay-store">Six items from one eBay store</h2>
+<p>These choices from <a href="https://www.ebay.com/str/yushui02">yushui02</a> combine the head and mount orders. They require cut stock and fit checks. The table below includes nominal bronze and 7 mm alternatives from other sellers.</p>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Order selection</th>
+<th>Finished part</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.ebay.com/itm/354720061748?var=624061871608">Pin</a></td>
+<td>3 × 200 ground silver steel</td>
+<td>One 75 overall</td>
+</tr>
+<tr>
+<td><a href="https://www.ebay.com/itm/356680082356?var=625636637856">Bushings</a></td>
+<td>3 ID × 5 OD × 5 long brass</td>
+<td>Use two in place of bronze</td>
+</tr>
+<tr>
+<td><a href="https://www.ebay.com/itm/356475092097?var=625462564020">Collar</a></td>
+<td>Plain 3.1 bore × 8 OD × 5 wide</td>
+<td>One, switch offset changes</td>
+</tr>
+<tr>
+<td><a href="https://www.ebay.com/itm/354720061748?var=624061871612">Guides</a></td>
+<td>4 × 250 ground silver steel</td>
+<td>Two 90 long</td>
+</tr>
+<tr>
+<td><a href="https://www.ebay.com/itm/357284373166?var=625996690831">Spacers</a></td>
+<td>6.2 ID × 10 OD × 25 long aluminum</td>
+<td>Use two, oversize bore</td>
+</tr>
+<tr>
+<td><a href="https://www.ebay.com/itm/358173042091?var=626511532415">Crush sleeves</a></td>
+<td>304 tube, 8 OD × 1 wall, 200 long</td>
+<td>Two 8 long, 6 ID</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="all-purchased-and-reused-hardware">All purchased and reused hardware</h2>
+<p>The linked products are sourcing candidates. A listing does not establish installed fit. <strong>Stock</strong> requires cutting, <strong>blank</strong> requires machining and <strong>check</strong> indicates a dimensional or material substitution. An empty marketplace column means use the listed source or existing hardware.</p>
+<h3 id="probe-head-roller-switch-and-dock">Probe head, roller switch and dock</h3>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Qty</th>
+<th>Item</th>
+<th>eBay</th>
+<th>Amazon US</th>
+<th>What to select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>Ground steel probe pin</td>
+<td><a href="https://www.ebay.com/itm/354720061748?var=624061871608">Stock</a></td>
+<td><a href="https://www.amazon.com/dp/B07KY8GK5W">Check</a></td>
+<td>3 × 75 ground steel pin. eBay 3 × 200 stock to cut. Amazon HSS is a conditional substitute only, see below.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Bronze sleeve bushings</td>
+<td><a href="https://www.ebay.com/itm/365136759110?var=634789046734">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B0FH4B9CDM">Listing</a></td>
+<td>3 ID × 5 OD × 5 long. Plain sintered bronze. Brass option below.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Shaft collar with set screw</td>
+<td><a href="https://www.ebay.com/itm/365870815091">Select</a></td>
+<td>—</td>
+<td>3 bore × 7 OD × 5 wide, flush set screw included. See the alternate 8 mm collar below. A 7 mm wide collar is too tall.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Side lock screw</td>
+<td><a href="https://www.ebay.com/itm/407421008775">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B0GCSXQNCZ">Listing</a></td>
+<td>M3 × 12. Inspect and finish the end flat and smooth before touching the pin. Avoid cup or pointed tips.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Upper stop screw</td>
+<td><a href="https://www.ebay.com/itm/263290398123">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B078CXM81F">Listing</a></td>
+<td>M3 × 20 through both ears. Button head on eBay, socket cap on Amazon. Check head clearance.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>goBILDA roller switch</td>
+<td>—</td>
+<td>—</td>
+<td><a href="https://www.gobilda.com/micro-limit-switch-roller-lever-2-pack/">goBILDA 3103-0001-0001</a>. Use one red roller switch from the pair.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Switch and dock screws</td>
+<td><a href="https://www.ebay.com/itm/297998425014">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B0GCSSF58V">Listing</a></td>
+<td>M2 × 20 socket head, 0.4 pitch. Use both screws for the switch and dock.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>M2 hex nuts</td>
+<td><a href="https://www.ebay.com/itm/116208880811">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0B17LL6WZ">Kit</a></td>
+<td>M2, 4 across flats. The Amazon nut kit covers all three regular nut sizes.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Two-wire switch lead</td>
+<td><a href="https://www.ebay.com/itm/206721094389">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B0793N3WZZ">Listing</a></td>
+<td>Flexible two-conductor lead for COM and NO. Solder and insulate or use two matching 3.2 mm receptacles. Check the controller end.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="slide-guide-rods-and-height-adjuster">Slide, guide rods and height adjuster</h3>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Qty</th>
+<th>Item</th>
+<th>eBay</th>
+<th>Amazon US</th>
+<th>What to select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">3</td>
+<td>Carrier screws</td>
+<td><a href="https://www.ebay.com/itm/147421909362">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0DKY4LSYZ">Listing</a></td>
+<td>M3 × 16 DIN 7991, 90° flat head. Length includes the head. Choose M3 and 16 mm.</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td>Regular M3 nuts, total</td>
+<td><a href="https://www.ebay.com/itm/116208880811">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0B17LL6WZ">Kit</a></td>
+<td>M3 × 0.5 regular hex, 5.5 across flats × 2.4 thick. Three carrier, one traveling nut, one side lock, one stop.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Smooth steel guide rods</td>
+<td><a href="https://www.ebay.com/itm/354720061748?var=624061871612">Stock</a></td>
+<td><a href="https://www.amazon.com/dp/B0F32VVX9T">Stock</a></td>
+<td>4 × 90 smooth steel. Cut one 250 mm rod or trim two 100 mm shafts. The Amazon shafts have a hardened surface.</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td>Flat-ended compression springs</td>
+<td><a href="https://www.ebay.com/itm/227410617480">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B000K7M36W">Listing</a></td>
+<td><a href="https://www.harborfreight.com/200-piece-assorted-spring-set-67562.html">Harbor Freight 67562</a> or NEIKO 50456A. Choose four 7/32 × 11/16 inch compression springs.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Spring separator washers</td>
+<td><a href="https://www.ebay.com/itm/116208880905">Blank</a></td>
+<td><a href="https://www.amazon.com/dp/B0H3C6RD3L">Blank</a></td>
+<td>4.3 ID × 7 OD × 0.6. Marketplace links are M3 washer blanks for modification only. <a href="https://accu-components.com/us/metric-flat-washers/465815-HPW-4-3-7-0-5-N">Accu 0.5 mm alternate</a>. See fit notes.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Height adjuster screw</td>
+<td><a href="https://www.ebay.com/itm/801044779919">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B0GCSBXMSH">Listing</a></td>
+<td>M3 × 45 socket head, 0.5 pitch. Must have a full thread to the head.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>M3 thrust washers</td>
+<td><a href="https://www.ebay.com/itm/116208880905">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0H3C6RD3L">Listing</a></td>
+<td>M3 flat, approx. 3.2 ID × 7 OD × 0.5. One above and one below the bridge.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>M3 locknut, additional</td>
+<td><a href="https://www.ebay.com/itm/126517083811">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B084H12YL1">Listing</a></td>
+<td>M3 × 0.5 DIN 985 nylon insert, about 4 high. Separate from the six regular nuts.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="carriage-mount-existing-clamp-points-45-mm-apart">Carriage mount / existing clamp points 45 mm apart</h3>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Qty</th>
+<th>Item</th>
+<th>eBay</th>
+<th>Amazon US</th>
+<th>What to select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td>Aluminum spacers</td>
+<td><a href="https://www.ebay.com/itm/357284373166?var=625996690831">Check</a></td>
+<td><a href="https://www.amazon.com/dp/B0F7XSFNWG">Check</a></td>
+<td>Aluminum, unthreaded, 10 OD × 25 long. Check M5 clearance. eBay 6.2 ID, Amazon nominal 5 ID. See fit notes.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>Steel crush sleeves</td>
+<td><a href="https://www.ebay.com/itm/358173042091?var=626511532415">Stock</a></td>
+<td><a href="https://www.amazon.com/dp/B0HRPP8SHL">Stock</a></td>
+<td>8 OD × 8 long with M5 clearance. Both links are 304 tube stock, 8 OD × 6 ID × 200 long. Cut two pieces.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>M5 flat washers</td>
+<td><a href="https://www.ebay.com/itm/116208880905">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0H3C3BZ9D">Listing</a></td>
+<td>M5 flat, 10 OD × 1. One under each bolt head.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>M5 mounting bolts</td>
+<td><a href="https://www.ebay.com/itm/377704868015">65 mm</a></td>
+<td><a href="https://www.amazon.com/dp/B0DHTKHMNT">Kit</a></td>
+<td>M5 × 0.8 low-profile button head. Measure first. eBay is the 65 mm example. Amazon kit covers 60–80 mm in 5 mm steps.</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>M5 captive nuts, reuse</td>
+<td><a href="https://www.ebay.com/itm/116208880811">Select</a></td>
+<td><a href="https://www.amazon.com/dp/B0B17LL6WZ">Kit</a></td>
+<td>Reuse both original M5 captive nuts. Replacement hex nut links apply only if the existing pockets take regular M5 nuts.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="touch-plate-storage-reuse-the-v1-hardware">Touch plate storage / reuse the V1 hardware</h3>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Qty</th>
+<th>Item</th>
+<th>eBay</th>
+<th>Amazon US</th>
+<th>What to select</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td>V1 Tiny Touch Plate kit</td>
+<td>—</td>
+<td>—</td>
+<td><a href="https://www.v1e.com/products/tiny-touch-plate">V1 Tiny Touch Plate</a>. Reuse the plate, alligator clip and leads. Choose a kit with leads if starting from scratch.</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>Elastic retainer, optional</td>
+<td><a href="https://www.ebay.com/itm/333923083936">Listing</a></td>
+<td><a href="https://www.amazon.com/dp/B07NJMYJ1N">Listing</a></td>
+<td>Optional 2 mm elastic cord at the dock notches. Check that the clip stays isolated from the pad.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fit-notes">Fit notes</h2>
+<h3 id="mount">Mount</h3>
+<ul>
+<li>Measure each original bolt under the head. Add 25 for the spacer, about 8.15 for the printed cheek and 1 for the new washer. Subtract any removed washer thickness. Match the original usable engagement. A 30 mm original suggests about 65 mm. Check for bottoming, clamp security and travel on both sides. The sleeve fits inside the cheek, so do not add another 8 mm.</li>
+<li>Prefer a free M5 clearance bore around 5.2–5.5. The 6.2 ID spacer can shift about 0.6 radially on a nominal 5 mm shank. Center both spacers and verify full, flat bearing and alignment. Check that the Amazon nominal 5 mm spacer passes the actual bolt freely. Reject tight spacers or have them bored to clearance.</li>
+<li>For sleeves select <strong>8 mm outside diameter and 1 mm wall</strong>, giving 6 mm inside. Finish the ends square, parallel and burr-free. Check actual cheek thickness and clamping. The CAD difference between the 8.15 cheek and 8.00 sleeve is just 0.15. A sleeve that bottoms out before the bracket clamps leaves it loose.</li>
+</ul>
+<h3 id="slide-and-springs">Slide and springs</h3>
+<ul>
+<li>Use four matching flat-ended <strong>compression</strong> springs without hooks, nominal 5.56 OD × 17.46 free length. The <a href="https://www.harborfreight.com/200-piece-assorted-spring-set-67562.html">Storehouse kit</a> and the linked NEIKO kit list the nominal size. Check that the ends and every coil slide over a 4 mm rod. Check for coil bind before using the intended stroke. Rate, actual bore and solid height are unverified.</li>
+<li>Each rod takes a lower spring, one small separator and an upper spring. Fit them before installing the switch and rear dock. At mid travel the model assumes about 11.2 mm installed length per spring with a 0.6 mm separator.</li>
+<li>The target separator is 4.3 ID × 7 OD × 0.6. No exact marketplace part was verified. <a href="https://accu-components.com/us/metric-flat-washers/465815-HPW-4-3-7-0-5-N">Accu HPW-4.3-7-0.5-N</a> has both diameters but is polyamide and 0.1 thinner. Check for deformation and rubbing. Alternatively have two extra 7 OD M3 flat washer blanks bored to 4.3, deburred and checked for flatness. Those blanks are typically 0.5 thick too. Do not use them as supplied or substitute bulky standard M4 washers without checking clearance. Keep two unmodified M3 washers for the adjuster.</li>
+<li>Cut rods and pin to finished length, including any cleanup. Keep all ends square and remove burrs. Use a supplier cut service if needed, particularly for hardened steel.</li>
+</ul>
+<h3 id="pin-and-switch">Pin and switch</h3>
+<ul>
+<li>The 3.000 pin and 3.040 installed bore are model inputs. Measure the pin and both installed sleeves. The Amazon HSS stock lists ±0.05 diameter tolerance, greater than the modeled 0.040 running clearance. Prefer ground stock. Only use the alternative after measuring, checking straightness and proving free return. Verify retention of the bushings in the printed carrier.</li>
+<li>For a 3 × 7 × 5 collar, start <strong>0.10 toward the pin</strong> from slot center. For the one-seller 3.1 × 8 × 5 collar, start <strong>0.40 away from the pin</strong> from slot center. Shift both M2 screws together and keep the dock centered. Confirm a flush set screw, secure grip, free movement through a full rotation, switch closure on lift and an open circuit at rest and in storage. No suitable 5 mm wide Amazon collar was verified.</li>
+<li>With the router unplugged, motion disabled and the probe input disconnected, check COM to NO with a meter. Use an insulated two-wire connection compatible with your controller. Park the clip and plate separately. Follow the <a href="#assembly">bench checks</a> before calibration. The locked conductive pin has no designed overtravel.</li>
+</ul>
+</section>
+<section id="assembly"><h2 id="lowrider-3-r25-assembly-and-checks">LowRider 3 • R25 assembly and checks</h2>
+<p><a href="#shopping">Shopping list</a> · <a href="guide/R25-Hardware.pdf">Hardware checklist</a> · <a href="guide/R25-Assembly-Andrew.mp4">Video</a> · <a href="guide/Bench-log.csv">Bench log</a></p>
+<p>Use the <a href="guide/Assembly.html">interactive guide</a>, <a href="guide/Explore.html">3D model</a> and <a href="guide/Fit.html">fit tool</a> locally after extracting the full ZIP. The colors in the model distinguish parts.</p>
+<p><strong>Experimental • This probe has not been tested on a CNC machine.</strong> Work with the router unplugged, motion disabled and probe input disconnected. Support the pin during assembly and wear eye protection when fitting springs.</p>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>Have calipers, matching drivers and nut tools, a continuity meter and an indicator ready. Check that stock has been cut to length, squared and deburred. Keep chips out of the sleeves.</li>
+<li>Confirm the two M5 centers are 45 mm apart. Measure cutter projection from the lower bolt center to the bit tip. Measure bolt engagement before removing hardware. See the <a href="#mount">mount sizing notes</a>.</li>
+<li>Sort the six regular M3 nuts into three for the carrier, one for the traveling nut, one for the side lock and one for the upper stop. Reserve the separate M3 locknut for the adjuster.</li>
+<li>Use the <a href="guide/R25-Hardware.pdf">hardware checklist</a> and choose the collar before setting the roller position. The <a href="guide/Assembly.html">video</a> shows assembly order.</li>
+</ul>
+<h2 id="head-hardware">Head hardware</h2>
+<ul>
+<li>One straight, conductive, precision-ground steel pin 3 mm diameter × 75 mm <strong>overall</strong>, flat square end, edges free of burrs. Measure the actual shaft at both guides. The 5 mm wide collar sits flush with the upper end. Its width is included in the 75 mm overall length.</li>
+<li>Two nominal 3 ID × 5 OD × 5 mm long sintered bronze sleeve bearings. <a href="https://www.lowes.com/pd/Unique-Bargains-30pcs-Sleeve-Bearings-3mm-Bore-x-5mm-OD-x-5mm-Length-Self-Lubricating-Sintered-Bronze-Bushings/5022855628">Example nominal size</a>. The model uses a <strong>measured installed bore target of 3.040 mm for a 3.000 mm pin</strong>. A nominal 3 mm catalog size does not guarantee this. The 5 mm carrier pockets are nominal CAD geometry. Verify the actual fit after printing. No interference value or adhesive has been validated.</li>
+<li>One 3 mm bore × 7 mm OD × 5 mm wide steel set-screw collar, e.g. <a href="https://www.raptorsupplies.com/pd/climax-metal/gmc-03-b">Climax GMC-03-B size reference</a>. The simulation uses its outside envelope with a flush screw. Confirm set screw length, edge chamfer and runout on the actual part. If the shaft slips, it can fall out. An integral headed pin made to the same outer dimensions would remove this failure mode.</li>
+<li>Keep the <a href="https://www.gobilda.com/micro-limit-switch-roller-lever-2-pack/">goBILDA red roller switch</a>, both M2 × 20 screws with nuts, the M3 × 12 flat-ended side lock and M3 × 20 cross stop with their nuts. A pointed screw can mark the shaft and jam a guide. Use only light pressure for conductive mode.</li>
+</ul>
+<h3 id="fit-the-head">Fit the head</h3>
+<ol>
+<li>Keep motion disabled, the router unplugged and the input disconnected. Clean both sleeve seats. Before fitting the door, insert one sleeve from above and the other from below through the enlarged access hole. Both go against shoulders. Faces at the openings are recessed 0.2 mm. Sleeve centers are 30.7 mm apart.</li>
+<li>Support the carrier and check alignment with the actual pin. Do not force the bearings into undersize plastic. Verify the sleeves stay fixed and the pin slides through both under its own weight with the lock fully backed off. Check again after fastening the carrier. A loose seat or a sticking pin fails this test.</li>
+<li>Install the side nut and side screw backed clear. Fit the door thin end first, pocket up, flexible catch underneath. Fit the collar flush with the top of the shaft, with a smooth uninterrupted sector toward the roller. Secure per the hardware maker. Mark the shaft at the collar and check for axial slip or rotation. The collar can turn with the pin, so check the entire circumference for snags. Feed the shaft from above through the open door. Fit the cross stop.</li>
+</ol>
+<h2 id="fixed-bracket-and-spring-slide">Fixed bracket and spring slide</h2>
+<ul>
+<li>
+<p>Two existing M5 clamp sites on 45 mm centers, two 25 mm long × 10 mm OD spacers, two 8 mm long × 8 mm OD sleeves with M5 clearance, washers and M5 bolts of verified engagement for your carriage.</p>
+</li>
+<li>
+<p>Two smooth 4 × 90 mm rods. Four matched flat-ended compression springs, nominal 7/32 × 11/16 inch, about 5.56 × 17.46 mm, from <a href="https://www.harborfreight.com/200-piece-assorted-spring-set-67562.html">Harbor Freight 67562</a>. Two flat separator washers about 4.3 ID × 7 OD × 0.6 mm. Confirm spring ID clears 4 mm along the full stroke. The model assumes 4.34 mm ID. Check the wire ends as well.</p>
+</li>
+<li>
+<p>Three 90° countersunk M3 × 16 screws, overall length including head, and three regular M3 nuts to join slide and carrier. Use flush heads. Clearance behind the screw tails is only 0.65 mm.</p>
+</li>
+<li>
+<p>One fully threaded M3 × 45, pitch 0.5, two M3 flat washers about 7 OD × 0.5 mm, one M3 prevailing-torque locknut about 4 mm tall and one regular M3 traveling nut. Regular nuts modeled at 5.5 mm across flats and 2.4 thick.</p>
+</li>
+</ul>
+<ol>
+<li>
+<p>Check the bare guides. The bracket has round sleeve holes and the slide has two short bearing surfaces per rod. The secondary bore is relieved along the rod-spacing direction. Verify both rods run parallel and the slide travels freely before adding springs. Remove the rods again. Fit the M5 hardware with the bracket stationary, verifying clamping before the sleeve bottoms out. Keep both bolts snug throughout height adjustment.</p>
+</li>
+<li>
+<p>Seat the three link nuts in the rear hex recesses of Slide. Fit the three countersunk screws from the carrier face. Load the fourth regular nut sideways into the rectangular rear opening for the height screw. Hold it there temporarily as you feed the unit in through the open side of the bracket. Ensure flush seating and no proud screw ends. Check rod passage again.</p>
+</li>
+<li>
+<p>Hold the slide high. With eye protection and the springs restrained, feed the far rod from the top through the slide, a spring, a separator washer and a second spring into the blind bottom socket. Repeat for the near rod. Compress only enough for insertion. Check that neither spring snags in a hole. Seat both cap locating pegs over the rods. The rod sockets have 0.5 mm nominal total end clearance. Keep the cap restrained until the adjuster is installed.</p>
+</li>
+<li>
+<p>Hold the slide low enough to access the rear window, within the actual spring limits. Put a washer under the adjuster head. Insert the screw through the cap and top bridge. Fit the other washer and the M3 locknut under the bridge using the window. Hold the locknut while advancing the screw through it into the traveling nut. Set a small running gap, modeled at 0.15 mm. The keeper must rotate with the screw and the screw must turn freely without clamping the bridge. Check at both ends for binding. Check wrench access during a dry fit without springs. Do not force the spring stack down to gain access.</p>
+</li>
+<li>
+<p>Set equal upper and lower slide gaps near 8 mm. Approach the final setting from the same direction. Measure pin height after reversing direction and after gentle upward contact. Verify no lift, sticking or creep. Check driver access, actual cutter projection, hose, dust shoe, wiring, end switches and carriage travel on the actual machine before any use.</p>
+</li>
+</ol>
+<ul>
+<li>Each pair shares the travel. With a 0.6 mm separator the nominal installed length of each spring is 11.2 mm at center, 9.2 to 13.2 mm over the central ±4 mm and 7.2 to 15.2 mm over the whole range. <strong>The lower stop may be unreachable if coils go solid first.</strong> Do not compress to solid height. Verify spring load and remaining coil gaps at the intended limits. The kit listing does not establish spring rate, inside diameter or solid height.</li>
+</ul>
+<h2 id="roller-switch-and-height">Roller switch and height</h2>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Collar OD</th>
+<th>Starting offset from switch slot center</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 mm</td>
+<td>0.10 mm toward the shaft</td>
+</tr>
+<tr>
+<td>8 mm</td>
+<td>0.40 mm away from the shaft</td>
+</tr>
+</tbody>
+</table></div>
+<p>Use these as starting positions. Both collar widths are 5 mm. Check closure and release with a continuity meter.</p>
+<ol>
+<li>Fit the roller switch with the two M2 screws and the separate dock on the opposite face. Move both M2 screws together and keep the dock centered. Fine-tune by observed click and release. Check that the switch releases completely when the shaft is down and while parked. Do not force the collar past a bottomed-out lever.</li>
+<li>Turn the M3 adjuster clockwise as viewed from above to raise the slide, counterclockwise to lower it. Nominal travel is 0.50 mm per turn and 0.125 mm per quarter turn. Leave both mounting bolts tight. Confirm the direction with a measurement. With an example 82 mm cutter projection the model gives 5.57 mm clearance at trigger at mid-height. At +8 mm the bit would hit first by 2.43 mm. Check your cutter and recalibrate after each change.</li>
+</ol>
+<h2 id="parking-and-conductive-bench-checks">Parking and conductive bench checks</h2>
+<ol>
+<li>
+<p>To park, release the side lock, lift about 35 mm by hand, flex the catch down, move the door 8 mm and release. Let the pin settle into its pocket at 32.3 mm of lift. The modeled upper stop is at 37.1 mm. A switch pulse during passage is expected. Verify catch retention and an open input. Check clip and plate clearance on the separate plastic tab and pocket. The locked pin has no deliberate crash travel. Do not use powered probing or rapid moves based on CAD alone.</p>
+</li>
+<li>
+<p>To deploy, support the pin, raise it just clear of the pocket, release the catch and slide the door fully open. Lower the pin under control. Verify that it returns freely with the side lock backed out.</p>
+</li>
+<li>
+<p>For a conductive bench check, lightly lock the pin, clip to clean exposed steel below the carrier away from the bushing travel and connect the other lead to the plate or clean conductive work. Check for an open circuit at rest and closure on contact using a meter with the controller disconnected. Check for unintended continuity through the machine. Keep the jaws clear of the cutter and work. Remove the clip and release the lock before returning to switch mode. Keep the clip and plate on separate insulated parking points.</p>
+</li>
+</ol>
+<h2 id="bench-checks">Bench checks</h2>
+<p>Use the <a href="guide/Bench-log.csv">40-trial bench log</a> with the input disconnected. Zero an indicator at rest and measure pin lift in millimeters. The roller switch operates on Z only.</p>
+<div aria-label="Scrollable parts table" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Expected result at COM and NO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deployed, side lock clear</td>
+<td>Open with the pin seated</td>
+</tr>
+<tr>
+<td>Pin lifted gently</td>
+<td>Closes before the cutter could touch the surface</td>
+</tr>
+<tr>
+<td>Pin released</td>
+<td>Reopens and returns freely to the same seat</td>
+</tr>
+<tr>
+<td>Pin parked</td>
+<td>Open after the collar passes the roller, catch retained</td>
+</tr>
+<tr>
+<td>Redeployed</td>
+<td>Open again with no sticking or slip</td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li>Record first closure and release for ten hand cycles. Repeat ten times with light side bias toward the roller and ten away. Finally park and redeploy before each of ten more trials.</li>
+<li>Report each set separately. Subtract the smallest closing lift from the largest for its spread. Record any missed closure, failed return or failure to reopen. A small spread alone cannot establish accuracy.</li>
+<li>Stop if a bushing moves, the collar witness mark shifts, the pin sticks, the spring coils touch or a switch check fails. Recheck the parked clip and plate for isolation. Confirm clearances and calibrate the actual Z offset against a known reference independently.</li>
+</ol>
+<p><a href="https://github.com/Aaronminer1/LowRider3-R25-Probe/issues/1">Share measurements with the V1E community</a></p>
+<h2 id="what-the-simulation-predicts">What the simulation predicts</h2>
+<p><a href="guide/R25-Motion.mp4">Motion</a> · <a href="guide/Sensitivity.csv">Trigger sweep</a> · <a href="guide/Alignment.csv">Alignment sweep</a> · <a href="guide/Travel.csv">Height sweep</a> · <a href="guide/collar8-sensitivity.csv">8 mm collar sweep</a> · <a href="guide/shop8travel.csv">8 mm height sweep</a></p>
+<p>The standard 7 mm collar model uses a 2.4765 mm radius roller moving on an arc and assumes 1.40 mm of switch travel to click. The model predicts 2.027 mm centered pin lift to trigger. With 0.040 mm diametral play the estimated limits including tilt are 1.982 to 2.075 mm. No physical accuracy or repeatability has been established.</p>
+<p>Tilt uses the four limiting combinations of the pin center at the two outer support planes, 35.7 mm apart in R25. It assumes a rigid, straight pin moving along its tilted axis and a square collar corner. The range is a sensitivity envelope. Forces may favor one side. The additional 0.20 mm shift in the sweep is for sensitivity testing only. At 0.02, 0.04, 0.06 and 0.08 mm total diametral clearance, the tilt-inclusive ranges are 0.046, 0.092, 0.139 and 0.186 mm. The tighter the fit, the less margin for dust and alignment errors.</p>
+<p>The alignment check treats two parallel but offset bores as a separate case. With 0.10 mm offset the tip shifts about 0.119 mm from the lower centerline and about 0.012 mm radial margin remains at the tight edge. This affects conductive side probing even when Z seems consistent. Sleeve angular error, collar chamfer, friction, load, slide play, dust, clip tension and switching hysteresis are unmeasured.</p>
+<p>The carrier and door passed external solid overlap checks across 33 height positions and separate sweeps for pin lift, parking, lock motion and sleeve insertion. The parked shank clears the roller by 0.284 mm in the centered model. The vendor switch geometry was supplied as one solid. The simulated lever overlaps that static internal boundary by 2.18 mm³ at 2.2 mm lift. Internal motion is excluded from external checks. Verify real release, travel, collar passage and retention by hand.</p>
+<p>Carriage reference adapted from V1 Engineering's <a href="https://www.printables.com/model/204709-lowrider-3-cnc">LR3 core</a> and <a href="https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo">Makita mounts</a>. Modified assembly under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+</section>
+</main><footer><a href="#top">Back to top</a> · <a href="https://github.com/Aaronminer1/LowRider3-R25-Probe">GitHub project</a> · <a href="https://github.com/Aaronminer1/LowRider3-R25-Probe/issues/1">Share feedback</a> · <a href="https://youtu.be/L1S26BigpKM">YouTube</a></footer>
+</body></html>

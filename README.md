@@ -9,20 +9,31 @@
 
 A six-piece printable accessory for the V1 Engineering LowRider 3. Two bushings guide a 3 mm steel pin. Lifting the pin trips a roller switch for Z touch-off. A sliding door holds the pin up for storage. A spring-loaded slide adjusts height while the two carriage bolts stay tight.
 
-**[Watch the assembly on YouTube](https://youtu.be/L1S26BigpKM)** · **[Download the R25 build](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly instructions](guide/Shop.md)**
+**[Download the complete R25 ZIP](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Watch on YouTube](https://youtu.be/L1S26BigpKM)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly instructions](guide/Shop.md)**
+
+**After downloading, extract the ZIP and open `START-HERE.html` in a browser.** The assembly instructions, shopping list, captioned video, 3D model and fit calculator work offline. Shopping links and community feedback require internet access.
 
 [![Watch the R25 probe assembly animation on YouTube](guide/R25-Assembly.jpg)](https://youtu.be/L1S26BigpKM)
 
-[Download the video for offline viewing](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4) · [English captions](guide/R25-Assembly-Andrew.srt)
+[Download the video for offline viewing](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4) · [English captions](guide/R25-Assembly-Andrew.srt) · [Printable checklist](guide/R25-Hardware.pdf)
 
-The model uses the LR3 carriage and Makita mount as its reference. Check other mount and dust shoe configurations individually.
+## Check fit before buying parts
+
+The model uses the LR3 carriage and Makita mount as its reference. Check other mount and dust shoe configurations individually. The roller switch senses **Z only**. The separate conductive mode is for manual bench checks.
+
+| Check | What matters |
+|---|---|
+| Carriage | Two existing M5 locations on 45 mm centers. Measure for the replacement bolts. The 65 mm listing is an example. |
+| Pin and guides | One 3 × 75 mm pin, two 4 × 90 mm rods. Some listings supply longer stock. Arrange for cutting and deburring before ordering. |
+| Collar and switch | Both collar options are **5 mm wide**. With 7 mm OD, start 0.10 mm toward the pin from slot center. With 8 mm OD, start 0.40 mm away. Fine-tune by hand. |
+| Spring stack | Four matching compression springs, two per guide rod. Verify bore and coil gaps. The separator needs a 4.3 mm bore and 7 mm OD. See [washer alternatives](SOURCING.md#slide-and-springs). |
 
 ## Start at the bench
 
-1. Measure the existing clamp points and bolt lengths. The bracket uses two M5 locations on 45 mm centers. Read the [mount notes](SOURCING.md#mount) before buying bolts.
+1. Read the [mount notes](SOURCING.md#mount). Unplug the router, disable motion and disconnect the probe input before assembly.
 2. Use the [hardware checklist](guide/R25-Hardware.pdf) and [shopping guide](SOURCING.md). The [shopping CSV](guide/Shopping.csv) includes quantities and supplier URLs. Choose one collar configuration and the matching switch position.
 3. Pick one print option below. Print one each of Bracket, Slide, Cap, Carrier, Door and V1-Separate-Dock.
-4. Extract the ZIP and open **guide/Assembly.html** in a browser for the narrated chapter guide. Keep the guide folder together. **guide/Explore.html** opens the 3D assembly and **guide/Fit.html** estimates the effect of measured pin and bushing dimensions for the 7 mm collar. The HTML tools run locally.
+4. In the offline guide, use **Assembly video** to step through the build. **3D model** shows the slide and storage positions. **Fit calculator** estimates how pin and sleeve dimensions affect the trigger point.
 5. Follow the [assembly steps](guide/Shop.md). Fit the springs before the switch and dock. Check free return, collar retention, switch closure and release, the parking catch and actual tool clearance. Record repeated measurements in the [bench log](guide/Bench-log.csv).
 
 ## Print one complete set
@@ -43,7 +54,9 @@ The original slice estimate was about 64.5 g and 4 h 58 min. Confirm the printer
 
 Unplug the router, disable motion and disconnect the probe input for assembly and meter checks. Confirm the controller sees the intended state before any powered use. A disconnected normally open lead can look like an idle probe. Check the entire signal path and clearance to the bit, travel limits, end switches, hose and wiring. The [motion study](guide/R25-Motion.mp4) illustrates the design. It cannot establish the clearance or accuracy of your machine.
 
-## References
+## Design and references
+
+The probe was designed with AI assistance. AI generated the assembly animation and its Andrew Neural narration. The measurements in the simulation files are model outputs. Use the blank bench log to record physical results.
 
 [LowRider 3 instructions](https://docs.v1e.com/lowrider/lowrider3/) · [Model attribution and third-party notices](THIRD_PARTY.md) · [Hardware CSV](guide/R25-Hardware.csv) · [Andrew Neural captions](guide/R25-Assembly-Andrew.srt)
 
