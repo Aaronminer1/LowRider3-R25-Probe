@@ -1,12 +1,19 @@
 # LowRider 3 • R25 adjustable probe
 
+> [!WARNING]
+> **Experimental • Feedback welcome from the V1E community**
+>
+> **This probe has not been tested on a CNC machine.** The video is an assembly animation. Fit, switch repeatability and clearance during machine travel still need to be verified.
+>
+> I’d love to hear what you’d change, especially around the mount, pin return and storage latch. Please **[leave a comment here](https://github.com/Aaronminer1/LowRider3-R25-Probe/issues/1)**. Photos and measurements from your build are welcome, too.
+
 A six-piece printable accessory for the V1 Engineering LowRider 3. Two bushings guide a 3 mm steel pin. Lifting the pin trips a roller switch for Z touch-off. A sliding door holds the pin up for storage. A spring-loaded slide adjusts height while the two carriage bolts stay tight.
 
 **[Download the R25 build](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly video](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4)** · **[Assembly instructions](guide/Shop.md)**
 
 [![R25 assembly animation showing the probe components](guide/R25-Assembly.jpg)](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4)
 
-**Prototype status** • The six-part print project is included. Assembly fit, spring behavior, switch repeatability and clearance on a moving machine still need physical verification. The model uses the LR3 carriage and Makita mount as its reference. Check other mount and dust shoe configurations individually.
+The model uses the LR3 carriage and Makita mount as its reference. Check other mount and dust shoe configurations individually.
 
 ## Start at the bench
 
