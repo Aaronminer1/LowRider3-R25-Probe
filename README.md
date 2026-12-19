@@ -3,19 +3,31 @@
 > [!WARNING]
 > **Experimental • Feedback welcome from the V1E community**
 >
-> **This probe has not been tested on a CNC machine.** The video is an assembly animation. Fit, switch repeatability and clearance during machine travel still need to be verified.
+> **This probe has not been tested on a CNC machine.** Both videos are animations. Fit, switch repeatability and clearance during machine travel still need to be verified.
 >
 > I’d love to hear what you’d change, especially around the mount, pin return and storage latch. Please leave a comment **[on YouTube](https://youtu.be/L1S26BigpKM)** or **[in the GitHub feedback thread](https://github.com/Aaronminer1/LowRider3-R25-Probe/issues/1)**. Photos and measurements from your build are welcome, too.
 
 A six-piece printable accessory for the V1 Engineering LowRider 3. Two bushings guide a 3 mm steel pin. Lifting the pin trips a roller switch for Z touch-off. A sliding door holds the pin up for storage. A spring-loaded slide adjusts height while the two carriage bolts stay tight.
 
-**[Download the complete R25 ZIP](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Watch on YouTube](https://youtu.be/L1S26BigpKM)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly instructions](guide/Shop.md)**
+**[Download the complete R25 ZIP](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Probing simulation](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Probing.mp4)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly instructions](guide/Shop.md)**
 
 **After downloading, extract the ZIP and open `START-HERE.html` in a browser.** The assembly instructions, shopping list, captioned video, 3D model and fit calculator work offline. Shopping links and community feedback require internet access.
 
+## Watch the pin touch a workpiece
+
+[![Simulated LowRider 3 Z probing on wood, with a close-up of the roller switch and pin collar](guide/R25-Probing.gif)](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Probing.mp4)
+
+**[Full 54-second narrated MP4](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Probing.mp4)** · [English captions](guide/R25-Probing.srt) · [Model assumptions](guide/Shop.md#probing-on-wood)
+
+The preview runs at 3× speed. In the full video, watch the pin stop on the wood at 0:17. The housing keeps descending until the collar trips the switch at 0:27. The gantry retracts at 0:36. At 0:44 the cutaway shows how to park the pin by hand.
+
+With the example 82 mm cutter projection, the bit sits 7.60 mm above the surface at first contact. After 2.03 mm of relative pin lift, the model shows 5.57 mm of clearance at switch closure. Actual stopping travel is unknown.
+
+## Assemble the probe
+
 [![Watch the R25 probe assembly animation on YouTube](guide/R25-Assembly.jpg)](https://youtu.be/L1S26BigpKM)
 
-[Download the video for offline viewing](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4) · [English captions](guide/R25-Assembly-Andrew.srt) · [Printable checklist](guide/R25-Hardware.pdf)
+[Assembly on YouTube](https://youtu.be/L1S26BigpKM) · [Download the assembly video](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Assembly-Andrew.mp4) · [English captions](guide/R25-Assembly-Andrew.srt) · [Printable checklist](guide/R25-Hardware.pdf)
 
 ## Check fit before buying parts
 
@@ -56,7 +68,7 @@ Unplug the router, disable motion and disconnect the probe input for assembly an
 
 ## Design and references
 
-The probe was designed with AI assistance. AI generated the assembly animation and its Andrew Neural narration. The measurements in the simulation files are model outputs. Use the blank bench log to record physical results.
+The probe was designed with AI assistance. AI generated both animations and their Andrew Neural narration. The measurements in the simulation files are model outputs. Use the blank bench log to record physical results.
 
 [LowRider 3 instructions](https://docs.v1e.com/lowrider/lowrider3/) · [Model attribution and third-party notices](THIRD_PARTY.md) · [Hardware CSV](guide/R25-Hardware.csv) · [Andrew Neural captions](guide/R25-Assembly-Andrew.srt)
 

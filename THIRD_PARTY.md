@@ -2,6 +2,8 @@
 
 Carriage reference adapted from V1 Engineering's [LR3 core](https://www.printables.com/model/204709-lowrider-3-cnc) and [Makita mounts](https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo). Modified assembly under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
+The probing animation also uses V1 Engineering's LR3 brace and X drive geometry from the linked LR3 model. The illustrated gantry, router, cutter, table and stock are simplified. The animations and accompanying previews use the same [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) attribution.
+
 The roller lever is shown as an assembly reference for [goBILDA 3103-0001-0001](https://www.gobilda.com/micro-limit-switch-roller-lever-2-pack/). Buy the switch separately. The six accessory prints exclude the machine, switch and metal hardware.
 
 The offline viewer includes [Three.js](https://threejs.org/).

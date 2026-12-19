@@ -1,0 +1,70 @@
+1
+00:00:00,520 --> 00:00:02,902
+Here’s the R25 probe on a LowRider 3.
+
+2
+00:00:02,912 --> 00:00:04,379
+This is a simulation.
+
+3
+00:00:04,389 --> 00:00:06,736
+The prototype hasn’t been machine tested.
+
+4
+00:00:08,520 --> 00:00:09,659
+The router stays off.
+
+5
+00:00:09,669 --> 00:00:13,107
+With the side lock released, the steel pin hangs
+below the cutter.
+
+6
+00:00:14,520 --> 00:00:17,403
+As the gantry lowers, the pin touches the wood
+first.
+
+7
+00:00:17,413 --> 00:00:18,743
+The switch is still open.
+
+8
+00:00:20,520 --> 00:00:23,470
+Watch the housing move down around the stationary
+pin.
+
+9
+00:00:23,480 --> 00:00:26,129
+Inside, the collar pushes the red roller aside.
+
+10
+00:00:27,520 --> 00:00:31,594
+In this model, the switch closes after about two
+millimeters of pin lift.
+
+11
+00:00:31,604 --> 00:00:34,574
+The cutter is still five and a half millimeters
+clear.
+
+12
+00:00:36,520 --> 00:00:37,777
+The gantry retracts.
+
+13
+00:00:37,787 --> 00:00:42,288
+The switch reopens, the collar returns to its
+seat, and the pin lifts off the wood.
+
+14
+00:00:44,520 --> 00:00:46,996
+With motion disabled, lift the pin by hand,
+
+15
+00:00:47,006 --> 00:00:50,094
+slide the door closed, and check that the catch
+holds.
+
+16
+00:00:50,104 --> 00:00:51,574
+Confirm the input is open.

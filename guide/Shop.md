@@ -85,6 +85,24 @@ Use the [40-trial bench log](Bench-log.csv) with the input disconnected. Zero an
 
 [Share measurements with the V1E community](https://github.com/Aaronminer1/LowRider3-R25-Probe/issues/1)
 
+## Probing on wood
+
+[Watch the simulated cycle offline](../START-HERE.html#probing) · [MP4](R25-Probing.mp4) · [Captions](R25-Probing.srt)
+
+The steel pin is free to move, the router is off and the workpiece stays fixed. The example uses a 75 mm pin, a 7 mm collar, a centered slide and an 82 mm cutter projection measured from the lower M5 bolt center.
+
+| Time | What to watch |
+|---|---|
+| 0:00 | The carriage moves along the gantry with the probe beside the router. |
+| 0:08 | The gantry approaches the wood. The side lock is released. |
+| 0:17 | The pin rests on the wood. The normally open input is still open. |
+| 0:20 | The cutaway shows the collar moving relative to the roller as the housing continues downward. |
+| 0:27 | About 2.03 mm of pin lift produces 1.40 mm of modeled roller movement. The switch closes. The bit is 5.57 mm above the surface in this example. |
+| 0:36 | As the gantry rises the switch reopens. The pin remains on the surface until the collar seats, then lifts free. |
+| 0:44 | The dust shoe is hidden to show the manual lift, latch and parking pocket. The collar can pulse the switch during parking. Verify the final open state. |
+
+This animation stops downward travel at the modeled contact threshold. Timing is illustrative. It excludes controller latency, stopping distance, switch hysteresis, flex, friction and dust. The illustrated clearance is at switch closure only. Do not use it as a stopping allowance, probing speed or tool offset. The pin and cutter are at different locations on the stock.
+
 ## What the simulation predicts
 
 [Motion](R25-Motion.mp4) · [Trigger sweep](Sensitivity.csv) · [Alignment sweep](Alignment.csv) · [Height sweep](Travel.csv) · [8 mm collar sweep](collar8-sensitivity.csv) · [8 mm height sweep](shop8travel.csv)
