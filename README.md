@@ -9,6 +9,10 @@
 
 A six-piece printable accessory for the V1 Engineering LowRider 3. Two bushings guide a 3 mm steel pin. Lifting the pin trips a roller switch for Z touch-off. A sliding door holds the pin up for storage. A spring-loaded slide adjusts height while the two carriage bolts stay tight.
 
+**Open hardware • Commercial use welcome.** Make, modify, share and sell the R25 probe without asking permission. The original hardware is licensed under [CERN-OHL-P-2.0](LICENSE). Give buyers access to the [notices](NOTICE). The V1E-based visuals have separate terms.
+
+**[Hardware-only ZIP for makers and sellers](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Open-Hardware.zip)** · [Editable source and build instructions](design/README.md) · [Reuse and sales guide](LICENSING.md)
+
 **[Download the complete R25 ZIP](https://github.com/Aaronminer1/LowRider3-R25-Probe/archive/refs/heads/main.zip)** · **[Probing simulation](https://github.com/Aaronminer1/LowRider3-R25-Probe/releases/download/r25/R25-Probing.mp4)** · **[Parts and shopping links](SOURCING.md)** · **[Assembly instructions](guide/Shop.md)**
 
 **After downloading, extract the ZIP and open `START-HERE.html` in a browser.** The assembly instructions, shopping list, captioned video, 3D model and fit calculator work offline. Shopping links and community feedback require internet access.
@@ -72,4 +76,4 @@ The probe was designed with AI assistance. AI generated both animations and thei
 
 [LowRider 3 instructions](https://docs.v1e.com/lowrider/lowrider3/) · [Model attribution and third-party notices](THIRD_PARTY.md) · [Hardware CSV](guide/R25-Hardware.csv) · [Andrew Neural captions](guide/R25-Assembly-Andrew.srt)
 
-The assembly adapts V1 Engineering's [LR3 core](https://www.printables.com/model/204709-lowrider-3-cnc) and [Makita mount](https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo) reference geometry under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is an independent accessory project.
+The machine illustrations adapt V1 Engineering's [LR3 core](https://www.printables.com/model/204709-lowrider-3-cnc) and [Makita mount](https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo) reference geometry under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The [six printable probe parts](print/STL) are built independently. Original guide code and documentation are available under [MIT](LICENSES/MIT.txt). This is an independent accessory project.

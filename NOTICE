@@ -1,0 +1,20 @@
+LowRider 3 R25 adjustable steel-pin probe
+Copyright (c) 2026 Aaronminer1 and R25 contributors
+
+SPDX-License-Identifier: CERN-OHL-P-2.0
+
+The original R25 probe hardware design, editable design source and original
+print geometry are licensed under the CERN Open Hardware Licence Version 2
+– Permissive. You may make, modify, distribute and sell these products
+without separate permission, subject to that licence.
+
+This source and products made from it come WITHOUT ANY WARRANTY, including
+merchantability, fitness for a particular purpose and non-infringement.
+See LICENSE for the full terms, including the limits on liability.
+
+Experimental design. The original R25 prototype has not been machine-tested.
+This is an independent accessory. No endorsement by V1 Engineering is implied.
+
+Project     https://github.com/Aaronminer1/LowRider3-R25-Probe
+Licence     https://github.com/Aaronminer1/LowRider3-R25-Probe/blob/main/LICENSE
+Notices     https://github.com/Aaronminer1/LowRider3-R25-Probe/blob/main/NOTICE

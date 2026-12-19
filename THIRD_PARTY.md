@@ -1,6 +1,8 @@
 # Reference models and software
 
-Carriage reference adapted from V1 Engineering's [LR3 core](https://www.printables.com/model/204709-lowrider-3-cnc) and [Makita mounts](https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo). Modified assembly under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The original printable probe hardware is covered by [CERN-OHL-P-2.0](LICENSE). See [scope and commercial use](LICENSING.md).
+
+The reference scene in `guide/Explore.html`, the MP4 animations and their GIF and JPEG previews incorporate reference geometry adapted from V1 Engineering's [LR3 core](https://www.printables.com/model/204709-lowrider-3-cnc) and [Makita mounts](https://www.printables.com/model/167678-makita-700-series-mount-and-removable-dust-shoe-fo). These adapted assembly visuals retain [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Use your own product images for commercial listings.
 
 The probing animation also uses V1 Engineering's LR3 brace and X drive geometry from the linked LR3 model. The illustrated gantry, router, cutter, table and stock are simplified. The animations and accompanying previews use the same [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) attribution.
 
