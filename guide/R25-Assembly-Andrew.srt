@@ -1,0 +1,316 @@
+1
+00:00:00,476 --> 00:00:03,357
+The R25 probe uses six printed pieces.
+
+2
+00:00:03,367 --> 00:00:08,414
+Unplug the router, disable motion, and
+disconnect the probe input before assembly.
+
+3
+00:00:09,820 --> 00:00:12,739
+Before fitting the door, seat one bushing from
+each end.
+
+4
+00:00:12,749 --> 00:00:14,761
+Press both squarely to their shoulders.
+
+5
+00:00:14,771 --> 00:00:16,673
+Each sits just below the surface.
+
+6
+00:00:19,920 --> 00:00:22,899
+Test with a straight, smooth, three millimeter
+pin.
+
+7
+00:00:22,909 --> 00:00:24,106
+Catch it underneath.
+
+8
+00:00:24,116 --> 00:00:27,728
+If either sleeve moves, or the pin sticks,
+correct the fit now.
+
+9
+00:00:30,720 --> 00:00:33,353
+Slide a regular M3 nut into the open pocket.
+
+10
+00:00:33,363 --> 00:00:37,717
+Start the flat ended screw from the right,
+leaving it loose for mechanical probing.
+
+11
+00:00:39,620 --> 00:00:42,110
+With the pocket up, feed the thin end in first.
+
+12
+00:00:42,120 --> 00:00:45,755
+Flex the catch down and push the thick tab in
+until the hole lines up.
+
+13
+00:00:49,720 --> 00:00:52,466
+The standard collar is seven millimeters across.
+
+14
+00:00:52,476 --> 00:00:54,716
+Align it flush with the top of the pin.
+
+15
+00:00:54,726 --> 00:00:57,303
+Secure the set screw so it does not protrude.
+
+16
+00:00:57,313 --> 00:00:58,372
+Check for slipping.
+
+17
+00:01:00,920 --> 00:01:03,462
+Feed the pin from above, between the two ears.
+
+18
+00:01:03,472 --> 00:01:06,285
+The tip goes through both guides and the open
+door.
+
+19
+00:01:06,295 --> 00:01:07,914
+The collar rests on the ledge.
+
+20
+00:01:10,120 --> 00:01:11,783
+Fit the cross bolt above the pin.
+
+21
+00:01:11,793 --> 00:01:14,244
+Secure the nut without pulling the ears
+together.
+
+22
+00:01:14,254 --> 00:01:16,655
+This stop keeps the pin captive when you lift
+it.
+
+23
+00:01:19,120 --> 00:01:21,435
+Seat three regular nuts in the hex pockets.
+
+24
+00:01:21,445 --> 00:01:24,817
+The fourth fits the rectangular slot and travels
+with the slide.
+
+25
+00:01:27,920 --> 00:01:30,171
+Bring the carrier to the front of the slide.
+
+26
+00:01:30,181 --> 00:01:32,365
+Seat the three countersunk screws flush.
+
+27
+00:01:32,375 --> 00:01:35,369
+Test both rods and remove them before fitting
+the bracket.
+
+28
+00:01:37,420 --> 00:01:40,359
+Fit the fixed bracket to the two carriage clamp
+sites.
+
+29
+00:01:40,369 --> 00:01:42,614
+The long spacers sit against the carriage.
+
+30
+00:01:42,624 --> 00:01:44,648
+The short sleeves go in the bracket.
+
+31
+00:01:44,658 --> 00:01:46,793
+Check bolt engagement before tightening.
+
+32
+00:01:49,220 --> 00:01:52,183
+With the rods out, insert the slide through the
+open side.
+
+33
+00:01:52,193 --> 00:01:56,265
+Hold the traveling nut in place and raise the
+slide to make room for the springs.
+
+34
+00:01:59,520 --> 00:02:00,570
+Wear eye protection.
+
+35
+00:02:00,580 --> 00:02:03,069
+Hold the slide high and start the far rod.
+
+36
+00:02:03,079 --> 00:02:05,905
+Restrain the lower spring and feed it in
+sideways.
+
+37
+00:02:05,915 --> 00:02:08,741
+Add the washer and upper spring, then seat the
+rod.
+
+38
+00:02:13,920 --> 00:02:17,175
+Use four matching Harbor Freight compression
+springs.
+
+39
+00:02:17,185 --> 00:02:20,079
+7/32 inch wide by 11/16 inch long.
+
+40
+00:02:20,089 --> 00:02:21,169
+Check for binding.
+
+41
+00:02:21,179 --> 00:02:23,072
+Seat the cap and hold it down.
+
+42
+00:02:25,920 --> 00:02:26,870
+Restrain the cap.
+
+43
+00:02:26,880 --> 00:02:29,755
+Bring the slide down only as far as the springs
+allow.
+
+44
+00:02:29,765 --> 00:02:31,699
+Start the top screw with its washer.
+
+45
+00:02:31,709 --> 00:02:34,852
+Through the rear window, add the lower washer
+and the locknut.
+
+46
+00:02:37,920 --> 00:02:40,983
+Hold the locknut while advancing the screw into
+the traveling nut.
+
+47
+00:02:40,993 --> 00:02:42,347
+Leave a small running gap.
+
+48
+00:02:42,357 --> 00:02:45,605
+The locknut should rotate with the screw without
+clamping the bridge.
+
+49
+00:02:48,120 --> 00:02:49,623
+Now fit the switch and dock.
+
+50
+00:02:49,633 --> 00:02:52,233
+The springs go in first to keep their path
+clear.
+
+51
+00:02:52,243 --> 00:02:54,059
+Face the roller toward the collar.
+
+52
+00:02:54,069 --> 00:02:56,042
+Both screws hold the dock on the back.
+
+53
+00:02:59,820 --> 00:03:04,993
+From slot center, move the switch a tenth of a
+millimeter toward the pin for the seven
+millimeter collar.
+
+54
+00:03:05,003 --> 00:03:08,269
+For the eight millimeter collar, move four
+tenths away from center.
+
+55
+00:03:12,020 --> 00:03:15,208
+Turn the adjuster clockwise from above to raise
+the probe.
+
+56
+00:03:15,218 --> 00:03:17,393
+Two full turns raise it one millimeter.
+
+57
+00:03:17,403 --> 00:03:19,079
+Keep the mounting bolts tight.
+
+58
+00:03:19,089 --> 00:03:20,928
+Check for binding and free return.
+
+59
+00:03:23,420 --> 00:03:27,758
+With a meter on common and normally open, lift
+the pin gently by hand.
+
+60
+00:03:27,768 --> 00:03:30,893
+Verify the switch closes and opens again on
+release.
+
+61
+00:03:30,903 --> 00:03:32,085
+Repeat ten times.
+
+62
+00:03:32,095 --> 00:03:33,943
+Measure the actual trip point.
+
+63
+00:03:36,020 --> 00:03:37,130
+Lift the pin clear.
+
+64
+00:03:37,140 --> 00:03:41,728
+Flex the catch down, slide the door out eight
+millimeters, and release the catch.
+
+65
+00:03:41,738 --> 00:03:43,466
+Lower the pin into its pocket.
+
+66
+00:03:43,476 --> 00:03:45,259
+Tug the door to check retention.
+
+67
+00:03:48,720 --> 00:03:51,368
+Slide the touch plate into its pocket and secure
+it.
+
+68
+00:03:51,378 --> 00:03:55,280
+Park the alligator clip on the separate plastic
+tab so the circuit stays open.
+
+69
+00:03:57,320 --> 00:04:00,636
+Check that the parked pin stays clear of the
+cutter and work.
+
+70
+00:04:00,646 --> 00:04:04,598
+Verify carriage travel, wiring, and end stop
+clearance by hand.
+
+71
+00:04:04,608 --> 00:04:06,970
+Calibrate the assembled probe before use.

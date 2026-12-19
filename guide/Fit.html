@@ -1,0 +1,49 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>LR3 · Pin fit and Z sensitivity</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#142f41;font:16px/1.45 "Segoe UI",sans-serif}
+main{max-width:1050px;margin:4vh auto;padding:0 18px}
+header{background:#103044;color:white;border-radius:18px 18px 0 0;padding:26px 32px}
+header b{color:#7be4d1;font-size:13px;letter-spacing:2px}h1{font-size:32px;line-height:1.14;margin:10px 0}header p{margin:0;color:#ceedf3}
+section{display:grid;grid-template-columns:32% 68%;background:white;border-radius:0 0 18px 18px;overflow:hidden}
+aside,article{padding:22px 32px}aside{background:#f7fafb;border-right:1px solid #d6e4e9}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:13px}
+input{width:100%;padding:6px 10px;background:white;border:1px solid #aac4d0;border-radius:5px;font:inherit;font-size:17px;display:block;margin-top:4px;color:#083443}
+button{background:#116f72;color:white;border:0;border-radius:6px;font:inherit;padding:8px 16px;cursor:pointer}
+strong{display:block;font-size:33px;color:#006f69;letter-spacing:-1px}h2{font-size:18px;margin:0 0 6px}
+p{margin:7px 0 16px}small,footer{color:#4c6472;font-size:14px}footer{margin:18px 8px}
+.line{display:flex;justify-content:space-between;gap:14px;font-size:15px}.track{height:12px;margin:6px 0 14px;background:#eaf0f2;border-radius:3px;overflow:hidden}
+.fill{height:100%;background:#117d78}.old{background:#cb7428}.warn{color:#9c391c}
+a{color:#006663;font-weight:600;text-decoration:underline}hr{border:0;border-top:1px solid #dbe5e9;margin:20px 0}
+@media(max-width:720px){section{display:block}aside,article,header{padding:20px}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}h1{font-size:26px}strong{font-size:26px}}
+</style>
+<main><header><b>LOWRIDER 3 &nbsp; / &nbsp; R25 &nbsp; / &nbsp; BENCH TOOL</b><h1>Pin fit and Z trigger spread</h1><p>Use measured dimensions in millimeters. The starting values are simulation inputs.</p></header>
+<section><aside><label>Ground pin diameter<input id=d type=number value=3.000 step=.001 min=2.9 max=3.1></label>
+<label>Installed sleeve bore<input id=b type=number value=3.040 step=.001 min=2.9 max=3.25></label>
+<label>Switch travel at click<input id=q type=number value=1.40 step=.01 min=.8 max=1.8></label>
+<label>Extra shift toward pin<input id=s type=number value=0 step=.01 min=-.1 max=.25></label>
+<label>Offset between sleeves<input id=o type=number value=0 step=.005 min=0 max=.3></label>
+<button onclick="document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);calc()">Reset example</button></aside>
+<article aria-live=polite id=r></article></section>
+<footer>The bore value applies to both sleeves. The 7 mm collar starts with the roller 0.10 mm toward the pin from slot center. The bar shows the lateral range relative to the range including tilt. Tilt assumes coaxial sleeves. The independent offset check assumes parallel bores. The model excludes collar runout, switch variation, slide motion, friction, dust and deflection.<p><a href="Explore.html">Inspect in 3D</a> &nbsp; · &nbsp; <a href="R25-Motion.mp4">Watch the cycle</a> &nbsp; · &nbsp; <a href="Sensitivity.csv">Comparison data</a></p></footer></main>
+<script>
+const $=k=>document.getElementById(k),f=n=>n.toFixed(3)
+function calc(){
+const [d,b,q,s,o]=['d','b','q','s','o'].map(k=>$(k).valueAsNumber),c=b-d
+if([...document.querySelectorAll('input')].some(x=>!x.checkValidity()||!x.value)||c<=0){$('r').innerHTML='<h2 class=warn>Check the dimensions</h2>The installed bore must clear the pin. Keep entries within the modeled ranges.';return}
+let t=Math.asin((q-5.8298)/Math.hypot(16.1668,5.8298))+Math.atan2(5.8298,16.1668),cy=2.8+5.8298*Math.sin(t)-16.1668*(1-Math.cos(t))
+function bounds(tilt){
+ let [D,R,l,L]=[c,3.5,5.2,35.7],v=[]
+ for(let a of [-D/2,D/2])for(let j of [-D/2,D/2]){
+ if(!tilt&&a!=j)continue
+ let k=(a-j)/L,m=Math.hypot(k,1),dx=R+.76-s+q-a-k*l-R/m,dy=cy+R*k/m,h=m*m*2.4765**2-(dx-k*dy)**2
+ if(h<0)return null
+ v.push((k*dx+dy-Math.sqrt(h))/(m*m))}
+ let lo=Math.min(...v),hi=Math.max(...v);return {lo,hi,w:hi-lo}}
+let B=bounds(false),C=bounds(true),scale=Math.max(C?.w||0,B?.w||0,.001)
+function bar(name,v,old){return '<div class=line><span>'+name+'</span><b>'+(v?f(v.w)+' mm':'Possible miss')+'</b></div><div class=track><div class="fill '+(old?'old':'')+'" style="width:'+100*(v?.w||0)/scale+'%"></div></div>'}
+let k=o/30.7,gap=c/2-2.5*k-d/2*(Math.hypot(1,k)-1),clear=4.26-s-2.4765-d/2-c/2
+$('r').innerHTML='<h2>Spread from side play</h2><strong>'+(B?f(B.w)+' mm':'Possible missed trigger')+'</strong><p>'+f(c)+' mm total clearance between pin and bore</p>'+bar('Lateral play',B,false)+bar('Including tilt',C,true)+'<hr><h2>R25 with tilt included</h2><p>'+(C?'First contact closes the switch after <b>'+f(C.lo)+' to '+f(C.hi)+' mm</b> of pin lift. The full modeled range is <b>'+f(C.w)+' mm</b>.':'The collar can miss the threshold at one edge.')+'</p><h2>Alignment check</h2><p class="'+(gap<=0||clear<=0?'warn':'')+'">'+(gap<=0?'The sleeves can bind.':f(gap)+' mm of ideal radial clearance remains at the tightest sleeve edge.')+' Estimated lateral tip shift from offset is '+f(k*36.6)+' mm.'+(clear<=0?' The roller may rub the parked shaft.':'')+'</p><small>These are geometric limits. Check the real click, release and repeatability with an indicator before machine use.</small>'
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=calc);calc()
+</script></html>
